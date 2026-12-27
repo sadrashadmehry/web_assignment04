@@ -1,0 +1,1 @@
+{"name":"http-monitor-dashboard","private":true,"type":"module","scripts":{"start":"node dev-server.mjs","test":"node --test test.mjs"}}

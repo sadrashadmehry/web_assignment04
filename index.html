@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>داشبورد پایش HTTP</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body>
+<header><div><span class="eyebrow">وضعیت سرویس ها</span><h1>داشبورد پایش HTTP<span class="dot">●</span></h1><p>وضعیت سرویس ها رو یک جا ببینید.</p></div><button id="logout" hidden>خروج از حساب</button></header>
+<main>
+<details class="panel"><summary>تنظیمات اتصال به API</summary><form id="connection"><label>آدرس پایه سرور<input id="base" type="url" required></label><button>ذخیره آدرس سرور</button></form></details>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="auth" class="panel auth"><span class="eyebrow">خوش آمدید</span><h2>از وضعیت سرویس ها باخبر باشید.</h2><p>برای دیدن سرویس ها، آمار روزانه و هشدارها وارد حساب خود شوید.</p><form id="credentials"><label>نام کاربری<input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" autocomplete="username" title="۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط"></label><label>رمز عبور<input name="password" type="password" required minlength="8" maxlength="64" autocomplete="current-password"></label><div class="actions"><button name="action" value="login">ورود</button><button name="action" value="users" class="secondary">ثبت نام</button></div></form></section>
+<section id="dashboard" hidden>
+<div class="section-heading"><div><span class="eyebrow">نمای کلی</span><h2>سرویس های شما</h2></div><button id="refresh" class="secondary">دریافت دوباره لیست</button></div>
+<div id="urls" class="services" aria-live="polite"></div>
+<section class="panel"><h2>ثبت سرویس جدید</h2><form id="create" class="form-row"><label>آدرس اینترنتی (HTTP یا HTTPS)<input name="url" type="url" pattern="https?://.*" maxlength="2048" placeholder="https://example.com" required></label><label>بازه بررسی (ثانیه)<input name="interval_seconds" type="number" min="30" max="300" step="1" value="30" required></label><label>آستانه خطا<input name="failure_threshold" type="number" min="0" max="100" step="1" value="3" required></label><button>ثبت سرویس</button></form><p class="muted">حداکثر ۲۰ سرویس. بازه بررسی بین ۳۰ تا ۳۰۰ ثانیه و آستانه خطا بین ۰ تا ۱۰۰ است.</p></section>
+<div class="analysis-grid"><section class="panel"><span class="eyebrow">عملکرد روزانه</span><h2>آمار بررسی ها</h2><form id="statistics" class="form-row"><label>سرویس<select name="id" required></select></label><label>تاریخ میلادی (UTC)<input name="date" type="date" required></label><button>نمایش آمار</button></form><div id="stats-result" aria-live="polite"><p class="muted">یک سرویس و تاریخ مورد نظر را بر اساس UTC انتخاب کنید.</p></div></section>
+<section class="panel"><span class="eyebrow">سابقه خطاها</span><h2>هشدارها</h2><form id="alerts" class="form-row"><label>سرویس<select name="id" required></select></label><button>نمایش هشدارها</button></form><div id="alerts-result" aria-live="polite"><p class="muted">برای دیدن هشدارها یک سرویس انتخاب کنید.</p></div></section></div>
+</section></main><footer>داشبورد پایش HTTP · اطلاعات پایش از سروری که تنظیم کرده اید دریافت می شود.</footer>
+<template id="service-template"><article class="panel service"><div class="section-heading"><h3></h3><span class="badge"></span></div><dl></dl><form class="form-row"><label>بازه بررسی (ثانیه)<input name="interval_seconds" type="number" min="30" max="300" step="1" required></label><label>آستانه خطا<input name="failure_threshold" type="number" min="0" max="100" step="1" required></label><button class="secondary">ذخیره تنظیمات</button></form></article></template>
+</body></html>
